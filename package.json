@@ -1,0 +1,19 @@
+{
+    "name": "depin-water-mvp",
+    "private": true,
+    "scripts": {
+      "dev:infra": "cd infra && docker compose up -d",
+      "dev:api": "pnpm -C apps/api dev",
+      "dev:ingest": "pnpm -C apps/api ingest",
+      "dev:oracle": "sleep 10 && pnpm -C apps/oracle start",
+      "dev:web": "pnpm -C apps/frontend dev",
+  
+      "dev": "concurrently -n INFRA,API,INGEST,ORACLE,WEB -c blue,magenta,cyan,yellow,green --kill-others-on-fail \"pnpm dev:infra\" \"pnpm dev:api\" \"pnpm dev:ingest\" \"pnpm dev:oracle\" \"pnpm dev:web\"",
+  
+      "dev:lite": "concurrently -n INFRA,API,INGEST,WEB -c blue,magenta,cyan,green \"pnpm dev:infra\" \"pnpm dev:api\" \"pnpm dev:ingest\" \"pnpm dev:web\""
+    },
+    "devDependencies": {
+      "concurrently": "^9.0.0"
+    }
+  }
+  
